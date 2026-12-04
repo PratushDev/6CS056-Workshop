@@ -111,7 +111,11 @@ class WorkshopFourTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->get(route('students.index'))
             ->assertOk()
-            ->assertSee('Shared student');
+            ->assertDontSee('Shared student');
+
+        $this->get(route('students.data'))
+            ->assertOk()
+            ->assertJsonFragment(['name' => 'Shared student']);
     }
 
     public function test_logout_invalidates_the_authenticated_session(): void
